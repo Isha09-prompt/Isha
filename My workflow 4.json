@@ -1,0 +1,97 @@
+{
+  "name": "My workflow 4",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "13zUMj285lzIIocz2-q1C8iBTwYIV6upwx5qSisVDqCI",
+          "mode": "list",
+          "cachedResultName": "Chitkara University Admission Inquiry Form (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13zUMj285lzIIocz2-q1C8iBTwYIV6upwx5qSisVDqCI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1180874561,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13zUMj285lzIIocz2-q1C8iBTwYIV6upwx5qSisVDqCI/edit#gid=1180874561"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f0bd472b-b052-4d6f-b119-9ad72a76f1f3",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "E6o79Jw4LPPookdg",
+          "name": "Google Sheets Trigger account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "={{ $json['Full Name'] }}, Thanks for filling out this form ",
+        "message": "={{ $json['Full Name'] }}, Thanks for filling out this form: Chitkara University Admission Inquiry Form",
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "09740ff4-61a1-4aee-acae-5fff1174f2ab",
+      "name": "Send a message",
+      "webhookId": "2663260c-a93a-4976-8907-f2bcd0e4dffe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aLNIPrLtHbuwKx5P",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b64b1754-5b1e-413b-8e19-2cef5e946a96",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "89e2417d6c9d1c2f51ea17d4a79fe2835bd9514dd560186944231bbcf434142e"
+  },
+  "id": "adxOV5lydgIqk3ub",
+  "tags": []
+}
